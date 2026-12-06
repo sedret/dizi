@@ -159,7 +159,7 @@ const store = {
   get(k,d){ try{ const v=localStorage.getItem('kc_'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
   set(k,v){ try{ localStorage.setItem('kc_'+k, JSON.stringify(v)); }catch(e){} }
 };
-let level = store.get('level',0), coins = store.get('coins',30), bonusFound = 0;
+let level = store.get('level',0), coins = store.get('coins40k',40000), bonusFound = 0;
 let cur; // geçerli seviye
 
 const $ = id => document.getElementById(id);
@@ -301,7 +301,7 @@ function submit(word){
     if (cur.found.size===cur.lay.placed.length) setTimeout(win,600);
   } else if (DICT.has(word) && canMake(word, cur.root.root)){
     if (cur.bonus.has(word)) return flash(word,'bad','Bonus kelimeyi zaten buldun');
-    cur.bonus.add(word); bonusFound++; coins+=2; store.set('coins',coins);
+    cur.bonus.add(word); bonusFound++; coins+=2; store.set('coins40k',coins);
     flash(word,'ok','Bonus kelime! +2🪙'); updateHUD();
   } else flash(word,'bad','Sözlükte yok');
   // izleri dolduran kelime kontrolü (harfler başka kelimelerle tamamlandıysa)
@@ -311,7 +311,7 @@ function submit(word){
   if (cur.found.size===cur.lay.placed.length && !$('overlay').classList.contains('show')) setTimeout(win,600);
 }
 function win(){
-  coins+=10; level++; store.set('coins',coins); store.set('level',level); updateHUD();
+  coins+=10; level++; store.set('coins40k',coins); store.set('level',level); updateHUD();
   $('ovText').textContent = `Seviye tamamlandı!\n+10 🪙` + (bonusFound?`  ·  ${bonusFound} bonus kelime ⭐`:'');
   $('ovText').style.whiteSpace='pre-line';
   $('overlay').classList.add('show');
@@ -324,14 +324,14 @@ $('hintBtn2').addEventListener('click',()=>{
   const empties=[...cur.cells.entries()].filter(([k,el])=>!el.classList.contains('filled'));
   if(!empties.length) return;
   const [k]=empties[Math.floor(Math.random()*empties.length)];
-  coins-=10; store.set('coins',coins); fill(k); updateHUD();
+  coins-=10; store.set('coins40k',coins); fill(k); updateHUD();
   for (const q of cur.lay.placed){
     if (!cur.found.has(q.w) && wordCells(q).every(c=>cur.cells.get(c).classList.contains('filled'))) cur.found.add(q.w);
   }
   if (cur.found.size===cur.lay.placed.length) setTimeout(win,600);
 });
 $('resetBtn').addEventListener('click',()=>{
-  if (confirm('Oyun baştan başlasın mı?')){ level=0; coins=30; store.set('level',0); store.set('coins',30); startLevel(); }
+  if (confirm('Oyun baştan başlasın mı?')){ level=0; coins=40000; store.set('level',0); store.set('coins40k',40000); startLevel(); }
 });
 function updateHUD(){
   $('lvl').textContent='Seviye '+(level+1);
