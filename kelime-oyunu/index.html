@@ -274,12 +274,16 @@ function renderSel(){
 }
 let lastPt=null;
 function pt(e){ const r=$('wheel').getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
-function hit(e){
-  const [x,y]=pt(e);
-  for (const el of LET){
-    if (Math.hypot(el.offsetLeft-x, el.offsetTop-y) < 40) return +el.dataset.i;
-  }
-  return -1;
+function nearest(x,y){
+  let best=-1,bd=1e9;
+  for (let i=0;i<LET.length;i++){const d=Math.hypot(LET[i].offsetLeft-x,LET[i].offsetTop-y); if(d<bd){bd=d;best=i;}}
+  return bd<62?best:-1;
+}
+function hit(e){const [x,y]=pt(e); return nearest(x,y);}
+function take(j){
+  if(j<0) return;
+  if(sel[sel.length-2]===j) sel.pop();
+  else if(!sel.includes(j)) sel.push(j);
 }
 $('wheel').addEventListener('pointerdown',e=>{
   if (e.target.id==='shuffle') return;
@@ -290,13 +294,13 @@ $('wheel').addEventListener('pointerdown',e=>{
 });
 $('wheel').addEventListener('pointermove',e=>{
   if(!dragging) return;
+  e.preventDefault();
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
-  for(const ev of evs){const j=hit(ev); if(j>=0){ if(sel[sel.length-2]===j) sel.pop(); else if(!sel.includes(j)) sel.push(j);} }
-  lastPt=pt(e);
-  const i=-1;
-  if (i>=0){
-    if (sel[sel.length-2]===i) sel.pop();
-    else if (!sel.includes(i)) sel.push(i);
+  for(const ev of (evs.length?evs:[e])){
+    const [x,y]=pt(ev), [px,py]=lastPt||[x,y];
+    const n=Math.max(1,Math.ceil(Math.hypot(x-px,y-py)/12));
+    for(let k=1;k<=n;k++) take(nearest(px+(x-px)*k/n, py+(y-py)*k/n));
+    lastPt=[x,y];
   }
   renderSel();
 });
