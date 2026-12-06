@@ -69,34 +69,49 @@ const up = s => s.toLocaleUpperCase('tr');
 
 /* ---------- Sözlük (yaygın Türkçe kelimeler) ---------- */
 const RAW = `
-ada ağa ağı akı alt anı ant arı asa ata ayı baş bal bel ben beş bir boy cam can cin çam çay çok dağ dal dam dar del dem diş dil don dut eş ev el en er et fil fiş gül gün göl göz hal han hız ip iş iz kar kaş kat kel kim kol kul kum mal mum nar ney ok on oy öz pas pul saç sal sap sat ses sis son su süt şal şan tas taş tek tel ter til top tuz un uç ün var yan yaş yel yer yol yön yıl zar zil kek kök kuş kız lal ayı bit ret tez ter set
-akıl alan alın anne arka asıl aşık ateş avuç ayak ayna baba bacı bağ bakı balı bark basa bere bira bire boru bulut cadı ceza cümle çare çene çift çile dağı dere deri dize dost dolu dünya ders dert dilek diren doğa duru düş ekim elma emek enin erik esas evet fare fark fikir göğüs gece gemi genç gibi gurur güneş hava hata hece hoş ikiz ince insan ipek iyi izin kabak kader kale kalp kapı kara kasa kaşık kazan kedi kelam kemik kesik kesin kese kilit kira kirli kitap koku kule kuru kurt kuzu lale lamba leke liste masa mavi mekan meşe metin mısır nane nefes neşe nota olay oran orman oruç otel oyun öğle ömür örgü örnek paha pala para park pasta pazar pelit peri perde pire pırasa rakı renk resim ruh rüya sabah sabır saat saba sade sakal salon sanat sarı saray sebze sedef sele sepet servis sessiz seyir sıra sırt sinek sirke soğan sofra soru soya su suyu süre süsü şans şeker şehir şiir şişe şube tabak tahta takım talep tamam tane tarak tarla tarih taze tebe tekne temel tepe tere tohum tören tren tuğla tuzak türk umut usta uyku uzak üzüm vakit vana vapur vazo vefa yağ yağmur yaka yalan yarı yasak yatak yaya yazı yedi yeni yeşil yıldız yemek yüz yüce zaman zeka zeytin zihin ziyaret
-kalem kalın kalıp kasap kasık karar kanat kader kese keşke kesme kırık kıta kiler kemer kafes kelime kepek keten kilo kitle klip kokar kolay koruk köşe köy köprü kral kürek kıvrım ekşi ekmek erkek eser eşek etek ekser ester etkin ekstre erten ertek ekşit teker terk tekerlek eter ters tekrar karte
-atkı aksak akşam alev alkış anıt anlam arsa artık asker aşkın atık ayrık ayrıca
-çanta çekiç çiçek çocuk çorba çöp çözüm çürük çıkış çırak çatı çekirdek çember çıplak
-domates dondurma dolap duman dudak durak düzen düğme dünyaya
-elbise emniyet ergen eylül ezber
-fakat fanus fındık fırın fırça fidan finans firma
-gazete gelir gelin gezgin gömlek gömme görev görüş gövde gözlük gruba güzel güven
-halı halka hamur hamam hasta hayat hayal hazine heyecan hediye hikaye hizmet hoca
-ışık ılık ırmak ısrar
-ihtiyar iklim ilaç ilgi ilkel imza irade isim iskele istek işçi
-kabuk kaçak kağıt kahve kalabalık kaplan karpuz kasaba kavun kaygı kayın kayık kazak
-lokanta limon lezzet
-makas makine mantar marul masal maske medya meğer melek meyve mezar mikrofon misafir mutfak muz müzik müdür
-nehir nişan nokta nüfus
-okul olgun omuz onur orak otobüs
-ödev ödül öfke öğrenci öğretmen önce ördek örtü
-palto parmak patates pencere peynir pil plaj polis portakal posta prens pusula
-radyo rakip rapor rehber reçel rota rüzgar
-saban sahil sakin salata sandık sarmaşık saygı sevgi sığınak silgi simit sinema sokak soğuk söz
-şapka şarkı şaşkın şemsiye şeftali şifre şimşek
-tabela takvim tarif tatil tavuk tavşan tekrar telefon tepsi terzi tiyatro toprak torba tuvalet
-ucuz ulus uçak umumi uygun uzay
-vagon vatan vergi vezir vida viyola
-yabancı yağış yakın yalnız yanak yangın yarın yastık yaşlı yatır yazar yelek yorgun yurt yumurta yunus
-zarf zeki zenginlik zorluk zürafa
-tekke kestirme
+ada ağa ağı akı alt anı ant arı asa ata ayı baş bal bel
+ben beş bir boy cam can cin çam çay çok dağ dal dam dar
+del dem diş dil don dut eş ev el en er et fil fiş
+gül gün göl göz hal han hız ip iş iz kar kaş kat kel
+kim kol kul kum mal mum nar ney ok on oy öz pas pul
+saç sal sap sat ses sis son su süt şal şan tas taş tek
+tel ter til top tuz un uç ün var yan yaş yel yer yol
+yön yıl zar zil kek kök kuş kız lal ayı ret tez ter set
+akıl alan alın anne arka asıl aşık ateş avuç ayak ayna baba bacı bağ
+bark bere bira boru bulut cadı ceza cümle çare çene çift çile dere deri
+dize dost dolu dünya ders dert dilek doğa duru düş ekim elma emek erik
+esas evet fare fark fikir göğüs gece gemi genç gibi gurur güneş hava hata
+hece hoş ikiz ince insan ipek iyi izin kabak kader kale kalp kapı kara
+kasa kaşık kazan kedi kelam kemik kesik kesin kese kilit kira kirli kitap koku
+kule kuru kurt kuzu lale lamba leke liste masa mavi mekan meşe metin mısır
+nane nefes neşe nota olay oran orman oruç otel oyun öğle ömür örgü örnek
+paha pala para park pasta pazar pelit peri perde pire pırasa rakı renk resim
+ruh rüya sabah sabır saat sade sakal salon sanat sarı saray sebze sedef sele
+sepet servis sessiz seyir sıra sırt sinek sirke soğan sofra soru soya su süre
+şans şeker şehir şiir şişe şube tabak tahta takım talep tamam tane tarak tarla
+tarih taze tekne temel tepe tere tohum tören tren tuğla tuzak türk umut usta
+uyku uzak üzüm vakit vana vapur vazo vefa yağ yağmur yaka yalan yarı yasak
+yatak yaya yazı yedi yeni yeşil yıldız yemek yüz yüce zaman zeka zeytin zihin
+ziyaret kalem kalın kalıp kasap kasık karar kanat kader kese keşke kesme kırık kıta
+kiler kemer kafes kelime kepek keten kilo kitle klip kolay koruk köşe köy köprü
+kral kürek kıvrım ekşi ekmek erkek eser eşek etek ester etkin ekstre ekşit teker
+terk tekerlek eter ters tekrar atkı aksak akşam alev alkış anıt anlam arsa artık
+asker aşkın atık ayrık ayrıca çanta çekiç çiçek çocuk çorba çöp çözüm çürük çıkış
+çırak çatı çekirdek çember çıplak domates dondurma dolap duman dudak durak düzen düğme elbise
+emniyet ergen eylül ezber fakat fanus fındık fırın fırça fidan finans firma gazete gelir
+gelin gezgin gömlek gömme görev görüş gövde gözlük güzel güven halı halka hamur hamam
+hasta hayat hayal hazine heyecan hediye hikaye hizmet hoca ışık ılık ırmak ısrar ihtiyar
+iklim ilaç ilgi ilkel imza irade isim iskele istek işçi kabuk kaçak kağıt kahve
+kalabalık kaplan karpuz kasaba kavun kaygı kayın kayık kazak lokanta limon lezzet makas makine
+mantar marul masal maske medya meğer melek meyve mezar mikrofon misafir mutfak muz müzik
+müdür nehir nişan nokta nüfus okul olgun omuz onur orak otobüs ödev ödül öfke
+öğrenci öğretmen önce ördek örtü palto parmak patates pencere peynir pil plaj polis portakal
+posta prens pusula radyo rakip rapor rehber reçel rota rüzgar saban sahil sakin salata
+sandık sarmaşık saygı sevgi sığınak silgi simit sinema sokak soğuk söz şapka şarkı şaşkın
+şemsiye şeftali şifre şimşek tabela takvim tarif tatil tavuk tavşan tekrar telefon tepsi terzi
+tiyatro toprak torba tuvalet ucuz ulus uçak uygun uzay vagon vatan vergi vezir vida
+viyola yabancı yağış yakın yalnız yanak yangın yarın yastık yaşlı yazar yelek yorgun yurt
+yumurta yunus zarf zeki zenginlik zorluk zürafa tekke kestirme
 `;
 const DICT = new Set(RAW.split(/\s+/).filter(w => w.length >= 3).map(up));
 
