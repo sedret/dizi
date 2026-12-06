@@ -260,7 +260,7 @@ function letterEl(i){ return LET[i]; }
 function renderSel(){
   LET.forEach((e,i)=>e.classList.toggle('sel',sel.includes(i)));
   const svg=$('lines'); svg.innerHTML='';
-  const pts = sel.map(i=>{const e=letterEl(i);return [e.offsetLeft,e.offsetTop];});
+  const pts = sel.map(i=>{const e=letterEl(i);return [e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2];});
   if (lastPt && dragging && pts.length) pts.push(lastPt);
   if (pts.length>1){
     const pl = document.createElementNS('http://www.w3.org/2000/svg','polyline');
@@ -276,7 +276,7 @@ let lastPt=null;
 function pt(e){ const r=$('wheel').getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
 function nearest(x,y){
   let best=-1,bd=1e9;
-  for (let i=0;i<LET.length;i++){const d=Math.hypot(LET[i].offsetLeft-x,LET[i].offsetTop-y); if(d<bd){bd=d;best=i;}}
+  for (let i=0;i<LET.length;i++){const d=Math.hypot(LET[i].offsetLeft+LET[i].offsetWidth/2-x,LET[i].offsetTop+LET[i].offsetHeight/2-y); if(d<bd){bd=d;best=i;}}
   return bd<62?best:-1;
 }
 function hit(e){const [x,y]=pt(e); return nearest(x,y);}
