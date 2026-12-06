@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Kelime Çarkı</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;overflow:hidden;
+    background:linear-gradient(180deg,#8ec5e8 0%,#4aa3d8 55%,#1d6fa5 100%)}
+  #app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  header{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+  .pill{background:rgba(0,0,0,.35);border-radius:20px;padding:6px 14px;font-size:15px}
+  #board{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+  #grid{display:grid;gap:4px}
+  .cell{border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:transparent;transition:transform .25s}
+  .cell.on{background:#fff;color:transparent;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+  .cell.filled{background:#e8501c;color:#fff;animation:pop .3s}
+  @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  #preview{height:44px;display:flex;justify-content:center;align-items:center;margin-bottom:6px}
+  #preview span{background:#e8501c;border-radius:20px;padding:6px 18px;font-size:24px;font-weight:800;letter-spacing:3px}
+  #preview span.bad{animation:shake .4s;background:#555}
+  #preview span.ok{background:#2fa84f}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+  #msg{height:20px;text-align:center;font-size:14px;opacity:.95;margin-bottom:4px}
+  #wheelWrap{display:flex;justify-content:center;align-items:center;position:relative}
+  #wheel{position:relative;width:min(80vw,300px);height:min(80vw,300px);border-radius:50%;background:rgba(255,255,255,.92);touch-action:none}
+  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .letter{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:800;color:#222;transition:background .1s,color .1s}
+  .letter.sel{background:#e8501c;color:#fff}
+  #shuffle,#hintBtn{position:absolute;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer}
+  #shuffle{left:50%;top:50%;transform:translate(-50%,-50%);background:transparent;color:#777;font-size:30px}
+  .side{display:flex;justify-content:space-between;margin-top:8px}
+  .side button{border:0;background:rgba(0,0,0,.4);color:#fff;border-radius:22px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer}
+  #overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:9}
+  #overlay.show{display:flex}
+  .card{background:#fff;color:#222;border-radius:18px;padding:26px 30px;text-align:center;max-width:300px}
+  .card h2{margin:0 0 8px;font-size:26px}
+  .card button{margin-top:14px;border:0;background:#e8501c;color:#fff;font-size:18px;font-weight:700;padding:12px 26px;border-radius:24px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="pill" id="lvl">Seviye 1</div>
+    <div class="pill" id="bonus">⭐ 0</div>
+    <div class="pill" id="coins">🪙 0</div>
+  </header>
+  <div id="board"><div id="grid"></div></div>
+  <div id="preview"></div>
+  <div id="msg"></div>
+  <div id="wheelWrap">
+    <div id="wheel">
+      <svg id="lines"></svg>
+      <button id="shuffle" title="Karıştır">⇄</button>
+    </div>
+  </div>
+  <div class="side">
+    <button id="hintBtn2">💡 İpucu (10🪙)</button>
+    <button id="resetBtn">↺ Baştan</button>
+  </div>
+</div>
+<div id="overlay"><div class="card"><h2>Tebrikler! 🎉</h2><div id="ovText"></div><button id="nextBtn">Sonraki Seviye</button></div></div>
+
+<script>
+/* ---------- Türkçe yardımcılar ---------- */
+const up = s => s.toLocaleUpperCase('tr');
+
+/* ---------- Sözlük (yaygın Türkçe kelimeler) ---------- */
+const RAW = `
+ada ağa ağı aka akı ala alt anı ant arı asa ata ayı baş bal bel ben beş bir boy cam can cin çam çay çok dağ dal dam dar del dem diş dil don dut eş ev el en er et fil fiş gül gün göl göz hal han hız ip iş iz kar kaş kat kel kim kol kul kum mal mum nar ney ok on oy öz pas pul saç sal sap sat ses sis son su süt şal şan tas taş tek tel ter til top tuz un uç ün var yan yaş yel yer yol yön yıl zar zil kek kök kuş kız lal ayı bit ret tez ter set
+akıl alan alın anne arka asıl aşık ateş avuç ayak ayna baba bacı bağ bakı balı bark basa bere bira bire boru bulut cadı ceza cümle çare çene çift çile dağı dere deri dize dost dolu dünya ders dert dilek diren doğa duru düş ekim elma emek enin erik esas evet fare fark fikir göğüs gece gemi genç gibi gurur güneş hava hata hece hoş ikiz ince insan ipek iyi izin kabak kader kale kalp kapı kara kasa kaşık kazan kedi kelam kemik kesik kesin kese kilit kira kirli kitap koku kule kuru kurt kuzu lale lamba leke liste masa mavi mekan meşe metin mısır nane nefes neşe nota olay oran orman oruç otel oyun öğle ömür örgü örnek paha pala para park pasta pazar pelit peri perde pire pırasa rakı renk resim ruh rüya sabah sabır saat saba sade sakal salon sanat sarı saray sebze sedef sele sepet servis sessiz seyir sıra sırt sinek sirke soğan sofra soru soya su suyu süre süsü şans şeker şehir şiir şişe şube tabak tahta takım talep tamam tane tarak tarla tarih taze tebe tekne temel tepe tere tohum tören tren tuğla tuzak türk umut usta uyku uzak üzüm vakit vana vapur vazo vefa yağ yağmur yaka yalan yarı yasak yatak yaya yazı yedi yeni yeşil yıldız yemek yüz yüce zaman zeka zeytin zihin ziyaret
+kalem kalın kalıp kasap kasık karar kanat kader kese keşke kesme kırık kıta kiler kemer kafes kelime kepek keten kilo kitle klip kokar kolay koruk köşe köy köprü kral kürek kıvrım ekşi ekmek erkek eser eşek etek ekser ester etkin ekstre erten ertek ekşit teker terk tekerlek eter ters tekrar karte
+atkı aksak akşam alev alkış anıt anlam arsa artık asker aşkın atık ayrık ayrıca
+çanta çekiç çiçek çocuk çorba çöp çözüm çürük çıkış çırak çatı çekirdek çember çıplak
+domates dondurma dolap duman dudak durak düzen düğme dünyaya
+elbise emniyet ergen eylül ezber
+fakat fanus fındık fırın fırça fidan finans firma
+gazete gelir gelin gezgin gömlek gömme görev görüş gövde gözlük gruba güzel güven
+halı halka hamur hamam hasta hayat hayal hazine heyecan hediye hikaye hizmet hoca
+ışık ılık ırmak ısrar
+ihtiyar iklim ilaç ilgi ilkel imza irade isim iskele istek işçi
+kabuk kaçak kağıt kahve kalabalık kaplan karpuz kasaba kavun kaygı kayın kayık kazak
+lokanta limon lezzet
+makas makine mantar marul masal maske medya meğer melek meyve mezar mikrofon misafir mutfak muz müzik müdür
+nehir nişan nokta nüfus
+okul olgun omuz onur orak otobüs
+ödev ödül öfke öğrenci öğretmen önce ördek örtü
+palto parmak patates pencere peynir pil plaj polis portakal posta prens pusula
+radyo rakip rapor rehber reçel rota rüzgar
+saban sahil sakin salata sandık sarmaşık saygı sevgi sığınak silgi simit sinema sokak soğuk söz
+şapka şarkı şaşkın şemsiye şeftali şifre şimşek
+tabela takvim tarif tatil tavuk tavşan tekrar telefon tepsi terzi tiyatro toprak torba tuvalet
+ucuz ulus uçak umumi uygun uzay
+vagon vatan vergi vezir vida viyola
+yabancı yağış yakın yalnız yanak yangın yarın yastık yaşlı yatır yazar yelek yorgun yurt yumurta yunus
+zarf zeki zenginlik zorluk zürafa
+tekke kestirme
+`;
+const DICT = new Set(RAW.split(/\s+/).filter(w => w.length >= 3).map(up));
+
+/* ---------- Seviye üretimi ---------- */
+function sortLetters(w){ return w.split('').sort().join(''); }
+function canMake(word, bag){
+  const c = {};
+  for (const ch of bag) c[ch] = (c[ch]||0)+1;
+  for (const ch of word){ if(!c[ch]) return false; c[ch]--; }
+  return true;
+}
+function buildRoots(){
+  const roots = [];
+  const seen = new Set();
+  for (const w of DICT){
+    if (w.length < 4 || w.length > 7) continue;
+    const key = sortLetters(w);
+    if (seen.has(key)) continue; seen.add(key);
+    const subs = [...DICT].filter(x => x.length >= 3 && canMake(x, w));
+    const count = subs.length;
+    if (count >= (w.length===4?4:6)) roots.push({root:w, subs, key});
+  }
+  roots.sort((a,b)=> a.root.length-b.root.length || a.subs.length-b.subs.length);
+  return roots;
+}
+const ROOTS = buildRoots();
+
+/* ---------- Çapraz bulmaca yerleştirme ---------- */
+function layout(words){
+  let best = null;
+  for (let attempt=0; attempt<60; attempt++){
+    const order = [...words];
+    // en uzun ilk, geri kalanı karışık ağırlıklı
+    order.sort((a,b)=> b.length-a.length + (Math.random()-.5)*2);
+    const grid = new Map(); // "x,y" -> {ch, dirs:Set}
+    const placed = [];
+    const put = (w,x,y,d)=>{
+      for (let i=0;i<w.length;i++){
+        const cx = x+(d?0:i), cy = y+(d?i:0), k = cx+','+cy;
+        if (!grid.has(k)) grid.set(k,{ch:w[i],dirs:new Set()});
+        grid.get(k).dirs.add(d);
+      }
+      placed.push({w,x,y,d});
+    };
+    const can = (w,x,y,d)=>{
+      const dx = d?0:1, dy = d?1:0;
+      if (grid.has((x-dx)+','+(y-dy)) || grid.has((x+dx*w.length)+','+(y+dy*w.length))) return false;
+      let cross = 0;
+      for (let i=0;i<w.length;i++){
+        const cx=x+dx*i, cy=y+dy*i, c = grid.get(cx+','+cy);
+        if (c){
+          if (c.ch!==w[i] || c.dirs.has(d)) return false;
+          cross++;
+        } else {
+          if (grid.has((cx+dy)+','+(cy+dx)) || grid.has((cx-dy)+','+(cy-dx))) return false;
+        }
+      }
+      return cross>0 && cross<w.length;
+    };
+    put(order[0],0,0,0);
+    for (let n=1;n<order.length;n++){
+      const w = order[n], cands = [];
+      for (const p of placed){
+        for (let i=0;i<p.w.length;i++) for (let j=0;j<w.length;j++){
+          if (p.w[i]!==w[j]) continue;
+          const d = 1-p.d;
+          const x = p.d? p.x - j : p.x + i; // p.d=1 (dikey) => yeni yatay
+          const y = p.d? p.y + i : p.y - j;
+          if (can(w,x,y,d)) cands.push([x,y,d]);
+        }
+      }
+      if (cands.length){
+        const c = cands[Math.floor(Math.random()*cands.length)];
+        put(w,c[0],c[1],c[2]);
+      }
+    }
+    const xs=[...grid.keys()].map(k=>+k.split(',')[0]), ys=[...grid.keys()].map(k=>+k.split(',')[1]);
+    const W = Math.max(...xs)-Math.min(...xs)+1, H = Math.max(...ys)-Math.min(...ys)+1;
+    const score = placed.length*100 - Math.max(W,H)*5 - Math.abs(W-H);
+    if (!best || score>best.score) best = {placed,score,minX:Math.min(...xs),minY:Math.min(...ys),W,H};
+  }
+  return best;
+}
+
+/* ---------- Oyun durumu ---------- */
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem('kc_'+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem('kc_'+k, JSON.stringify(v)); }catch(e){} }
+};
+let level = store.get('level',0), coins = store.get('coins',30), bonusFound = 0;
+let cur; // geçerli seviye
+
+const $ = id => document.getElementById(id);
+
+function startLevel(){
+  if (level >= ROOTS.length) level = 0;
+  const r = ROOTS[level];
+  const maxWords = Math.min(4 + Math.floor(level/2), 9);
+  const others = r.subs.filter(w=>w!==r.root).sort(()=>Math.random()-.5);
+  const pick = [r.root, ...others.slice(0, maxWords-1)];
+  const lay = layout(pick);
+  cur = {
+    root:r, lay,
+    letters: r.root.split('').sort(()=>Math.random()-.5),
+    found:new Set(), bonus:new Set(),
+    cells:new Map(), // "x,y" -> el
+    revealed:new Set()
+  };
+  bonusFound = 0;
+  drawGrid(); drawWheel(); updateHUD();
+  $('preview').innerHTML=''; $('msg').textContent='Harfleri sürükleyerek kelime oluştur';
+}
+
+function drawGrid(){
+  const g = $('grid'), L = cur.lay;
+  g.innerHTML=''; cur.cells.clear();
+  const avail = Math.min(window.innerWidth-24, 496);
+  const availH = window.innerHeight - 520;
+  const size = Math.max(26, Math.min(52, Math.floor(Math.min(avail/L.W, Math.max(availH,160)/L.H)) - 4));
+  g.style.gridTemplateColumns = `repeat(${L.W}, ${size}px)`;
+  g.style.gridAutoRows = size+'px';
+  g.style.fontSize = Math.floor(size*.6)+'px';
+  const map = new Map();
+  for (const p of L.placed) for (let i=0;i<p.w.length;i++){
+    const x = p.x+(p.d?0:i)-L.minX, y = p.y+(p.d?i:0)-L.minY;
+    map.set(x+','+y, p.w[i]);
+  }
+  for (let y=0;y<L.H;y++) for (let x=0;x<L.W;x++){
+    const d = document.createElement('div'); d.className='cell';
+    const k = x+','+y;
+    if (map.has(k)){ d.classList.add('on'); d.textContent = map.get(k); cur.cells.set(k,d); }
+    g.appendChild(d);
+  }
+}
+function wordCells(p){
+  const L = cur.lay, out=[];
+  for (let i=0;i<p.w.length;i++) out.push((p.x+(p.d?0:i)-L.minX)+','+(p.y+(p.d?i:0)-L.minY));
+  return out;
+}
+function fill(k){ const el=cur.cells.get(k); if(el) el.classList.add('filled'); }
+function fillWord(p){ wordCells(p).forEach(fill); }
+
+/* ---------- Çark ---------- */
+let sel = [], dragging=false;
+function drawWheel(){
+  const wheel = $('wheel');
+  wheel.querySelectorAll('.letter').forEach(e=>e.remove());
+  const n = cur.letters.length, R = wheel.clientWidth/2 - 44;
+  cur.letters.forEach((ch,i)=>{
+    const a = -Math.PI/2 + i*2*Math.PI/n;
+    const el = document.createElement('div');
+    el.className='letter'; el.textContent=ch; el.dataset.i=i;
+    el.style.left = (wheel.clientWidth/2 + R*Math.cos(a))+'px';
+    el.style.top = (wheel.clientHeight/2 + R*Math.sin(a))+'px';
+    wheel.appendChild(el);
+  });
+}
+function letterEl(i){ return $('wheel').querySelector(`.letter[data-i="${i}"]`); }
+function renderSel(){
+  $('wheel').querySelectorAll('.letter').forEach(e=>e.classList.remove('sel'));
+  sel.forEach(i=>letterEl(i).classList.add('sel'));
+  const svg=$('lines'); svg.innerHTML='';
+  const pts = sel.map(i=>{const e=letterEl(i);return [e.offsetLeft,e.offsetTop];});
+  if (lastPt && dragging && pts.length) pts.push(lastPt);
+  if (pts.length>1){
+    const pl = document.createElementNS('http://www.w3.org/2000/svg','polyline');
+    pl.setAttribute('points',pts.map(p=>p.join(',')).join(' '));
+    pl.setAttribute('fill','none'); pl.setAttribute('stroke','#e8501c');
+    pl.setAttribute('stroke-width','10'); pl.setAttribute('stroke-linecap','round'); pl.setAttribute('stroke-linejoin','round');
+    svg.appendChild(pl);
+  }
+  const word = sel.map(i=>cur.letters[i]).join('');
+  $('preview').innerHTML = word? `<span>${word}</span>`:'';
+}
+let lastPt=null;
+function pt(e){ const r=$('wheel').getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
+function hit(e){
+  const [x,y]=pt(e);
+  for (const el of $('wheel').querySelectorAll('.letter')){
+    if (Math.hypot(el.offsetLeft-x, el.offsetTop-y) < 30) return +el.dataset.i;
+  }
+  return -1;
+}
+$('wheel').addEventListener('pointerdown',e=>{
+  if (e.target.id==='shuffle') return;
+  e.preventDefault();
+  $('wheel').setPointerCapture(e.pointerId);
+  const i = hit(e); if (i<0) return;
+  dragging=true; sel=[i]; lastPt=pt(e); renderSel();
+});
+$('wheel').addEventListener('pointermove',e=>{
+  if(!dragging) return;
+  lastPt=pt(e);
+  const i = hit(e);
+  if (i>=0){
+    if (sel[sel.length-2]===i) sel.pop();
+    else if (!sel.includes(i)) sel.push(i);
+  }
+  renderSel();
+});
+function endDrag(){
+  if(!dragging) return;
+  dragging=false; lastPt=null;
+  const word = sel.map(i=>cur.letters[i]).join('');
+  sel=[]; $('wheel').querySelectorAll('.letter').forEach(e=>e.classList.remove('sel')); $('lines').innerHTML='';
+  submit(word);
+}
+$('wheel').addEventListener('pointerup',endDrag);
+$('wheel').addEventListener('pointercancel',endDrag);
+
+function flash(word, cls, msg){
+  $('preview').innerHTML = `<span class="${cls}">${word}</span>`;
+  $('msg').textContent = msg||'';
+  setTimeout(()=>{ if(!dragging) $('preview').innerHTML=''; },800);
+}
+function submit(word){
+  if (word.length<3){ if(word.length>0) flash(word,'bad','En az 3 harf'); return; }
+  const p = cur.lay.placed.find(p=>p.w===word);
+  if (p){
+    if (cur.found.has(word)) return flash(word,'bad','Bu kelimeyi zaten buldun');
+    cur.found.add(word); fillWord(p); flash(word,'ok','Harika!');
+    if (cur.found.size===cur.lay.placed.length) setTimeout(win,600);
+  } else if (DICT.has(word) && canMake(word, cur.root.root)){
+    if (cur.bonus.has(word)) return flash(word,'bad','Bonus kelimeyi zaten buldun');
+    cur.bonus.add(word); bonusFound++; coins+=2; store.set('coins',coins);
+    flash(word,'ok','Bonus kelime! +2🪙'); updateHUD();
+  } else flash(word,'bad','Sözlükte yok');
+  // izleri dolduran kelime kontrolü (harfler başka kelimelerle tamamlandıysa)
+  for (const q of cur.lay.placed){
+    if (!cur.found.has(q.w) && wordCells(q).every(k=>cur.cells.get(k).classList.contains('filled'))) cur.found.add(q.w);
+  }
+  if (cur.found.size===cur.lay.placed.length && !$('overlay').classList.contains('show')) setTimeout(win,600);
+}
+function win(){
+  coins+=10; level++; store.set('coins',coins); store.set('level',level); updateHUD();
+  $('ovText').textContent = `Seviye tamamlandı!\n+10 🪙` + (bonusFound?`  ·  ${bonusFound} bonus kelime ⭐`:'');
+  $('ovText').style.whiteSpace='pre-line';
+  $('overlay').classList.add('show');
+}
+$('nextBtn').onclick=()=>{ $('overlay').classList.remove('show'); startLevel(); };
+
+$('shuffle').addEventListener('click',()=>{ cur.letters.sort(()=>Math.random()-.5); drawWheel(); });
+$('hintBtn2').addEventListener('click',()=>{
+  if (coins<10){ $('msg').textContent='Yeterli altının yok'; return; }
+  const empties=[...cur.cells.entries()].filter(([k,el])=>!el.classList.contains('filled'));
+  if(!empties.length) return;
+  const [k]=empties[Math.floor(Math.random()*empties.length)];
+  coins-=10; store.set('coins',coins); fill(k); updateHUD();
+  for (const q of cur.lay.placed){
+    if (!cur.found.has(q.w) && wordCells(q).every(c=>cur.cells.get(c).classList.contains('filled'))) cur.found.add(q.w);
+  }
+  if (cur.found.size===cur.lay.placed.length) setTimeout(win,600);
+});
+$('resetBtn').addEventListener('click',()=>{
+  if (confirm('Oyun baştan başlasın mı?')){ level=0; coins=30; store.set('level',0); store.set('coins',30); startLevel(); }
+});
+function updateHUD(){
+  $('lvl').textContent='Seviye '+(level+1);
+  $('bonus').textContent='⭐ '+bonusFound;
+  $('coins').textContent='🪙 '+coins;
+}
+window.addEventListener('resize',()=>{ if(cur){ drawGrid(); cur.lay.placed.forEach(p=>{ if(cur.found.has(p.w)) fillWord(p); }); drawWheel(); }});
+startLevel();
+</script>
+</body>
+</html>
