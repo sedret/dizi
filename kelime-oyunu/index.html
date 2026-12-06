@@ -6,7 +6,7 @@
 <title>Kelime Çarkı</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-  html,body{margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;overflow:hidden;
+  html,body{touch-action:none;overscroll-behavior:none;margin:0;height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#fff;overflow:hidden;
     background:linear-gradient(180deg,#8ec5e8 0%,#4aa3d8 55%,#1d6fa5 100%)}
   #app{height:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
   header{display:flex;justify-content:space-between;align-items:center;font-weight:700}
@@ -26,8 +26,8 @@
   #wheelWrap{display:flex;justify-content:center;align-items:center;position:relative}
   #wheel{position:relative;width:min(80vw,300px);height:min(80vw,300px);border-radius:50%;background:rgba(255,255,255,.92);touch-action:none}
   #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .letter{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-size:32px;font-weight:800;color:#222;transition:background .1s,color .1s}
+  .letter{position:absolute;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:32px;font-weight:800;color:#222;pointer-events:none}
   .letter.sel{background:#e8501c;color:#fff}
   #shuffle,#hintBtn{position:absolute;border:0;background:rgba(0,0,0,.45);color:#fff;border-radius:50%;width:48px;height:48px;font-size:22px;cursor:pointer}
   #shuffle{left:50%;top:50%;transform:translate(-50%,-50%);background:transparent;color:#777;font-size:30px}
@@ -253,11 +253,12 @@ function drawWheel(){
     el.style.top = (wheel.clientHeight/2 + R*Math.sin(a))+'px';
     wheel.appendChild(el);
   });
+  LET=[...wheel.querySelectorAll('.letter')];
 }
-function letterEl(i){ return $('wheel').querySelector(`.letter[data-i="${i}"]`); }
+let LET=[];
+function letterEl(i){ return LET[i]; }
 function renderSel(){
-  $('wheel').querySelectorAll('.letter').forEach(e=>e.classList.remove('sel'));
-  sel.forEach(i=>letterEl(i).classList.add('sel'));
+  LET.forEach((e,i)=>e.classList.toggle('sel',sel.includes(i)));
   const svg=$('lines'); svg.innerHTML='';
   const pts = sel.map(i=>{const e=letterEl(i);return [e.offsetLeft,e.offsetTop];});
   if (lastPt && dragging && pts.length) pts.push(lastPt);
@@ -275,8 +276,8 @@ let lastPt=null;
 function pt(e){ const r=$('wheel').getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
 function hit(e){
   const [x,y]=pt(e);
-  for (const el of $('wheel').querySelectorAll('.letter')){
-    if (Math.hypot(el.offsetLeft-x, el.offsetTop-y) < 30) return +el.dataset.i;
+  for (const el of LET){
+    if (Math.hypot(el.offsetLeft-x, el.offsetTop-y) < 40) return +el.dataset.i;
   }
   return -1;
 }
@@ -289,8 +290,10 @@ $('wheel').addEventListener('pointerdown',e=>{
 });
 $('wheel').addEventListener('pointermove',e=>{
   if(!dragging) return;
+  const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of evs){const j=hit(ev); if(j>=0){ if(sel[sel.length-2]===j) sel.pop(); else if(!sel.includes(j)) sel.push(j);} }
   lastPt=pt(e);
-  const i = hit(e);
+  const i=-1;
   if (i>=0){
     if (sel[sel.length-2]===i) sel.pop();
     else if (!sel.includes(i)) sel.push(i);
@@ -301,7 +304,7 @@ function endDrag(){
   if(!dragging) return;
   dragging=false; lastPt=null;
   const word = sel.map(i=>cur.letters[i]).join('');
-  sel=[]; $('wheel').querySelectorAll('.letter').forEach(e=>e.classList.remove('sel')); $('lines').innerHTML='';
+  sel=[]; LET.forEach(e=>e.classList.remove('sel')); $('lines').innerHTML='';
   submit(word);
 }
 $('wheel').addEventListener('pointerup',endDrag);
