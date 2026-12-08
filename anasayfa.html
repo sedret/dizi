@@ -101,7 +101,7 @@
   .urun{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dotted #c9a584}
   .urun img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--turuncu);flex:none;background:var(--krem)}
   .urun .ad{font-weight:700;font-size:1.05rem}
-  .urun .nokta{flex:1;align-self:flex-end;border-bottom:2px dotted #d3b393;margin-bottom:8px;min-width:12px}
+  .urun .nokta{flex:1;align-self:center;border-bottom:2px dotted #d3b393;min-width:12px}
   .urun .fiyat{font-family:var(--yazi);font-weight:700;color:var(--bordo);white-space:nowrap}
   .urun .fiyat.beles{color:var(--yesil)}
   .not{text-align:center;font-size:.85rem;color:#8a6a58;margin-top:20px}
@@ -148,13 +148,47 @@
     .hakkimizda .sar,.tecde .kutu{grid-template-columns:1fr}
     .tecde .foto-yer{min-height:220px;border-left:0;border-top:4px solid var(--altin)}
   }
+  .alt-bar{display:none}
   @media(max-width:640px){
-    .ust nav a:not(.ara){display:none}
+    body{padding-bottom:68px}
+    section{scroll-margin-top:64px}
+    .ust .sar{height:58px}
+    .ust nav{display:none}
+    .marka b{font-size:1.15rem}
+    .marka img{width:38px;height:38px}
+    .hero .sar{padding-top:26px;padding-bottom:34px;gap:22px}
+    .rozet{font-size:.68rem;padding:4px 11px;letter-spacing:1px}
+    .hero h1{font-size:2.15rem;margin:12px 0 10px}
+    .hero p.alt{font-size:.98rem;margin-bottom:18px}
+    .dugmeler{flex-wrap:nowrap}
+    .dugme{flex:1;text-align:center;padding:13px 10px;font-size:.95rem}
+    .etiketler{gap:10px 14px;margin-top:20px;font-size:.7rem;letter-spacing:1.4px}
+    .etiketler span+span::before{display:none}
+    .kolaj{height:300px}
+    .kolaj .a{height:170px;width:58%}
+    .kolaj .b{height:160px;width:50%;top:50px}
+    .kolaj .c{height:140px;width:52%;left:12%}
+    .kolaj .logo{width:64px;height:64px;right:4%}
+    .kolaj figcaption{font-size:.72rem;padding:12px 8px 5px}
+    .lezzet,.menu,.hakkimizda,.tecde{padding-top:46px;padding-bottom:46px}
+    .baslik{margin-bottom:24px}
+    .kartlar{gap:12px}
+    .kart .ic{padding:10px 12px 14px}
+    .kart h3{font-size:1.05rem}
+    .kart p{font-size:.82rem}
+    .cay .sar{flex-direction:column;text-align:center;gap:8px}
+    .sekmeler{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -20px 18px;padding:2px 20px 6px;scrollbar-width:none}
+    .sekmeler::-webkit-scrollbar{display:none}
+    .sekmeler button{flex:none;white-space:nowrap;padding:10px 18px}
     .liste{grid-template-columns:1fr}
-    .cay .sar{flex-direction:column;text-align:center;gap:10px}
-    .kolaj{height:340px}
-    .kolaj .a{height:200px}.kolaj .b{height:190px;top:60px}.kolaj .c{height:170px}
-    .kolaj .logo{width:76px;height:76px}
+    .urun img{width:60px;height:60px}
+    .hak-gorsel .daire{width:230px}
+    .hak-gorsel .yil{right:calc(50% - 150px);width:84px;height:84px;font-size:1.2rem}
+    .tecde .bilgi{padding:28px 22px}
+    .alt-bar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bordo-koyu);border-top:3px solid var(--altin);padding-bottom:env(safe-area-inset-bottom)}
+    .alt-bar a{color:#fff;text-decoration:none;text-align:center;padding:10px 2px 9px;font-size:.74rem;font-weight:700;letter-spacing:.3px}
+    .alt-bar a b{display:block;font-size:1.15rem;line-height:1.2;color:var(--altin)}
+    .alt-bar a:active{background:rgba(255,255,255,.12)}
   }
 </style>
 </head>
@@ -289,6 +323,13 @@
   <p>KEBAP · LAHMACUN · ÇİĞKÖFTE · KÜNEFE</p>
   <p>© 2026 Özurfa. Tüm hakları saklıdır.</p>
 </footer>
+
+<nav class="alt-bar" aria-label="Hızlı menü">
+  <a href="#lezzetler"><b>★</b>Lezzetler</a>
+  <a href="#menu"><b>☰</b>Menü</a>
+  <a href="#hakkimizda"><b>♥</b>Hakkımızda</a>
+  <a href="#tecde"><b>⌂</b>Tecde</a>
+</nav>
 
 <script>
 (function(){
