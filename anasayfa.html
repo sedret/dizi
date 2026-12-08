@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Özurfa Tecde – Kebap, Lahmacun, Çiğköfte, Künefe</title>
+<meta name="claude:search" content="Özurfa Tecde restoranının ana sayfa tasarımı: Urfa mutfağı için sıcak turuncu ve bordo renklerde tek sayfalık bir site. Öne çıkan lezzetler, sekmeli menü, hakkımızda ve Tecde şubesi bölümleri var. Kebap lokantası, restoran tanıtım sitesi veya menülü açılış sayfası olarak da düşünülebilir.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turuncu:#d9541e; --turuncu-koyu:#b53d12; --bordo:#6e1423; --bordo-koyu:#4a0c17;
+    --krem:#fbe9d3; --krem-acik:#fff6ea; --altin:#ffd45a; --yesil:#1f6b2e; --metin:#2b1a14;
+    --yazi:"Playfair Display",Georgia,serif; --govde:"Nunito Sans",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--govde);background:var(--krem-acik);color:var(--metin);line-height:1.55}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .sar{max-width:1100px;margin:0 auto;padding:0 20px}
+  section{scroll-margin-top:68px}
+
+  /* Üst menü */
+  .ust{position:sticky;top:0;z-index:20;background:rgba(74,12,23,.97);backdrop-filter:blur(6px);border-bottom:3px solid var(--altin)}
+  .ust .sar{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .marka{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .marka img{width:42px;height:42px;border-radius:50%;border:2px solid var(--altin)}
+  .marka b{font-family:var(--yazi);font-size:1.3rem;letter-spacing:1px}
+  .marka b span{color:var(--altin)}
+  .marka small{display:block;font-size:.62rem;letter-spacing:2px;color:#f3c9a8;margin-top:-3px}
+  .ust nav{display:flex;gap:4px}
+  .ust nav a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;padding:8px 12px;border-radius:20px;transition:background .2s}
+  .ust nav a:hover{background:rgba(255,255,255,.14)}
+  .ust nav a.ara{background:var(--altin);color:var(--bordo-koyu)}
+  .ust nav a.ara:hover{background:#ffe083}
+
+  /* Hero */
+  .hero{position:relative;overflow:hidden;color:#fff;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 6l9 21 21-9-9 21 21 9-21 9 9 21-21-9-9 21-9-21-21 9 9-21-21-9 21-9-9-21 21 9z' fill='none' stroke='%23ffd45a' stroke-opacity='.13' stroke-width='1.2'/%3E%3C/svg%3E"),
+      linear-gradient(150deg,var(--bordo) 0%,var(--bordo-koyu) 60%,#2f0710 100%)}
+  .hero .sar{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding-top:56px;padding-bottom:64px}
+  .rozet{display:inline-block;padding:5px 14px;border:2px solid var(--altin);border-radius:20px;font-size:.78rem;letter-spacing:1.5px;color:var(--altin);font-weight:700}
+  .hero h1{font-family:var(--yazi);font-weight:800;font-size:clamp(2.4rem,5.6vw,4.2rem);line-height:1.08;margin:16px 0 14px}
+  .hero h1 em{font-style:normal;color:var(--altin)}
+  .hero p.alt{font-size:1.1rem;color:#f8dcc4;max-width:34em;margin:0 0 26px}
+  .dugmeler{display:flex;gap:12px;flex-wrap:wrap}
+  .dugme{display:inline-block;padding:13px 26px;border-radius:30px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .15s,box-shadow .15s}
+  .dugme:hover{transform:translateY(-2px)}
+  .dugme.bir{background:var(--turuncu);color:#fff;box-shadow:0 6px 18px rgba(217,84,30,.45)}
+  .dugme.iki{border:2px solid var(--altin);color:var(--altin)}
+  .dugme.iki:hover{background:rgba(255,212,90,.12)}
+  .etiketler{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-size:.82rem;letter-spacing:2px;color:#e9bf9f;font-weight:700}
+  .etiketler span+span::before{content:"◆";color:var(--altin);margin-right:18px;font-size:.6rem;vertical-align:middle}
+
+  .kolaj{position:relative;height:440px}
+  .kolaj figure{position:absolute;margin:0;border-radius:18px;overflow:hidden;border:5px solid var(--krem);box-shadow:0 14px 34px rgba(0,0,0,.45);background:var(--krem)}
+  .kolaj figure img{width:100%;height:100%;object-fit:cover}
+  .kolaj .a{width:62%;height:250px;left:0;top:0;transform:rotate(-4deg)}
+  .kolaj .b{width:52%;height:230px;right:0;top:70px;transform:rotate(3.5deg)}
+  .kolaj .c{width:54%;height:210px;left:14%;bottom:0;transform:rotate(-1.5deg)}
+  .kolaj .a figcaption{display:none}
+  .kolaj figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(transparent,rgba(74,12,23,.88));font-weight:700;font-size:.85rem}
+  .kolaj .logo{position:absolute;right:6%;bottom:8px;width:96px;height:96px;border-radius:50%;border:4px solid var(--altin);box-shadow:0 8px 22px rgba(0,0,0,.5)}
+
+  /* Başlıklar */
+  .baslik{text-align:center;margin:0 auto 34px}
+  .baslik small{display:block;color:var(--turuncu);font-weight:700;letter-spacing:3px;font-size:.78rem}
+  .baslik h2{font-family:var(--yazi);color:var(--bordo);font-size:clamp(1.8rem,3.6vw,2.6rem);margin:6px 0 0}
+  .baslik h2::after{content:"";display:block;width:84px;height:4px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--turuncu),transparent)}
+
+  /* Öne çıkanlar */
+  .lezzet{padding:72px 0 56px}
+  .kartlar{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .kart{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 22px rgba(110,20,35,.12);transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column}
+  .kart:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(110,20,35,.2)}
+  .kart .foto{aspect-ratio:1/1;background:var(--krem);overflow:hidden}
+  .kart .foto img{width:100%;height:100%;object-fit:cover}
+  .kart .ic{padding:14px 16px 18px}
+  .kart h3{font-family:var(--yazi);color:var(--bordo);margin:0 0 4px;font-size:1.2rem}
+  .kart p{margin:0;font-size:.9rem;color:#6b4c3d}
+
+  /* Beleş çay bandı */
+  .cay{background:linear-gradient(160deg,var(--turuncu),var(--turuncu-koyu));color:#fff}
+  .cay .sar{display:flex;align-items:center;justify-content:center;gap:22px;padding-top:26px;padding-bottom:26px;text-align:left}
+  .cay img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:4px solid var(--altin);flex:none}
+  .cay h3{margin:0;font-family:var(--yazi);font-size:1.7rem}
+  .cay h3 span{color:var(--altin)}
+  .cay p{margin:2px 0 0;color:#ffe8d4}
+
+  /* Menü */
+  .menu{padding:76px 0}
+  .sekmeler{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .sekmeler button{font:inherit;font-weight:700;border:2px solid var(--bordo);background:transparent;color:var(--bordo);padding:9px 20px;border-radius:24px;cursor:pointer;transition:all .15s}
+  .sekmeler button:hover{background:rgba(110,20,35,.08)}
+  .sekmeler button.aktif{background:var(--bordo);color:#fff}
+  .liste{display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}
+  .urun{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dotted #c9a584}
+  .urun img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--turuncu);flex:none;background:var(--krem)}
+  .urun .ad{font-weight:700;font-size:1.05rem}
+  .urun .nokta{flex:1;align-self:flex-end;border-bottom:2px dotted #d3b393;margin-bottom:8px;min-width:12px}
+  .urun .fiyat{font-family:var(--yazi);font-weight:700;color:var(--bordo);white-space:nowrap}
+  .urun .fiyat.beles{color:var(--yesil)}
+  .not{text-align:center;font-size:.85rem;color:#8a6a58;margin-top:20px}
+
+  /* Hakkımızda */
+  .hakkimizda{background:var(--krem);padding:76px 0}
+  .hakkimizda .sar{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+  .hak-gorsel{position:relative;display:grid;place-items:center}
+  .hak-gorsel .daire{width:min(100%,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,var(--krem-acik) 55%,#f2d3ad 100%);border:6px solid var(--turuncu);display:grid;place-items:center;box-shadow:0 14px 34px rgba(110,20,35,.2)}
+  .hak-gorsel .daire img{width:68%;border-radius:50%;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+  .hak-gorsel .yil{position:absolute;bottom:4%;right:8%;background:var(--bordo);color:var(--altin);border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;font-family:var(--yazi);font-weight:800;font-size:1.5rem;line-height:1.1;border:4px solid var(--altin);box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .hak-gorsel .yil small{display:block;font-family:var(--govde);font-size:.6rem;letter-spacing:1.5px;font-weight:700;color:#f3c9a8}
+  .hakkimizda h2{font-family:var(--yazi);color:var(--bordo);font-size:clamp(1.8rem,3.4vw,2.5rem);margin:6px 0 14px}
+  .hakkimizda small.ust-yazi{color:var(--turuncu);font-weight:700;letter-spacing:3px;font-size:.78rem}
+  .hakkimizda p{margin:0 0 14px;font-size:1.04rem}
+  .sayilar{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap}
+  .sayilar div b{display:block;font-family:var(--yazi);font-size:1.9rem;color:var(--turuncu)}
+  .sayilar div span{font-size:.82rem;color:#6b4c3d;font-weight:600}
+
+  /* Tecde */
+  .tecde{padding:76px 0}
+  .tecde .kutu{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:22px;overflow:hidden;box-shadow:0 10px 34px rgba(110,20,35,.18)}
+  .tecde .bilgi{background:var(--bordo);color:#fff;padding:38px 34px}
+  .tecde .bilgi h3{font-family:var(--yazi);font-size:1.8rem;margin:0 0 6px}
+  .tecde .bilgi h3 span{color:var(--altin)}
+  .tecde .bilgi>p{margin:0 0 20px;color:#f1cdb0}
+  .tecde dl{margin:0;display:grid;gap:14px}
+  .tecde dt{font-size:.72rem;letter-spacing:2px;color:var(--altin);font-weight:700}
+  .tecde dd{margin:2px 0 0}
+  .tecde .foto-yer{min-height:320px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--bordo);
+    background:repeating-linear-gradient(45deg,#f6dcc0,#f6dcc0 14px,#f9e6d0 14px,#f9e6d0 28px);border-left:4px solid var(--altin)}
+  .tecde .foto-yer div{max-width:20em}
+  .tecde .foto-yer b{font-family:var(--yazi);font-size:1.25rem;display:block;margin-bottom:6px}
+  .tecde .foto-yer span{font-size:.9rem;color:#7d5a48}
+
+  footer{background:var(--bordo-koyu);color:#e8c6aa;text-align:center;padding:34px 20px;font-size:.88rem}
+  footer .marka{justify-content:center;margin-bottom:10px}
+  footer p{margin:4px 0}
+
+  @media(max-width:900px){
+    .hero .sar{grid-template-columns:1fr;padding-top:40px}
+    .kolaj{height:380px;max-width:520px;margin:0 auto;width:100%}
+    .kartlar{grid-template-columns:repeat(2,1fr)}
+    .hakkimizda .sar,.tecde .kutu{grid-template-columns:1fr}
+    .tecde .foto-yer{min-height:220px;border-left:0;border-top:4px solid var(--altin)}
+  }
+  @media(max-width:640px){
+    .ust nav a:not(.ara){display:none}
+    .liste{grid-template-columns:1fr}
+    .cay .sar{flex-direction:column;text-align:center;gap:10px}
+    .kolaj{height:340px}
+    .kolaj .a{height:200px}.kolaj .b{height:190px;top:60px}.kolaj .c{height:170px}
+    .kolaj .logo{width:76px;height:76px}
+  }
+</style>
+</head>
+<body>
+
+<header class="ust">
+  <div class="sar">
+    <a class="marka" href="#ana">
+      <img src="logo.png" alt="Özurfa logosu" width="42" height="42">
+      <div><b>ÖZ<span>URFA</span></b><small>TECDE</small></div>
+    </a>
+    <nav>
+      <a href="#lezzetler">Lezzetler</a>
+      <a href="#menu">Menü</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#tecde">Tecde</a>
+      <a class="ara" href="#tecde">Bize Ulaşın</a>
+    </nav>
+  </div>
+</header>
+
+<main id="ana">
+
+  <section class="hero">
+    <div class="sar">
+      <div>
+        <span class="rozet">1988'DEN BERİ · DEĞİŞMEYEN LEZZET</span>
+        <h1>Urfa'nın lezzeti, <em>Tecde'de.</em></h1>
+        <p class="alt">Közde pişen kebaplar, ince hamurlu lahmacun, acılı çiğköfte ve şerbeti damağınızda kalan sıcak künefe. Sofranıza hoş geldiniz.</p>
+        <div class="dugmeler">
+          <a class="dugme bir" href="#menu">Menüyü Gör</a>
+          <a class="dugme iki" href="#tecde">Bize Ulaşın</a>
+        </div>
+        <div class="etiketler"><span>KEBAP</span><span>LAHMACUN</span><span>ÇİĞKÖFTE</span><span>KÜNEFE</span></div>
+      </div>
+      <div class="kolaj" aria-hidden="false">
+        <figure class="a"><img src="img/karisik-izgara.jpg" alt="Karışık ızgara" width="200" height="153"><figcaption>Karışık Izgara</figcaption></figure>
+        <figure class="b"><img src="img/kunefe.jpg" alt="Künefe" width="200" height="230"><figcaption>Sıcak Künefe</figcaption></figure>
+        <figure class="c"><img src="img/lahmacun.jpg" alt="Lahmacun" width="200" height="230"><figcaption>Lahmacun</figcaption></figure>
+        <img class="logo" src="logo.png" alt="" width="96" height="96">
+      </div>
+    </div>
+  </section>
+
+  <section class="lezzet" id="lezzetler">
+    <div class="sar">
+      <div class="baslik"><small>İMZA LEZZETLERİMİZ</small><h2>Sofranın Yıldızları</h2></div>
+      <div class="kartlar">
+        <article class="kart">
+          <div class="foto"><img src="img/adana.jpg" alt="Adana Kebap" loading="lazy" width="200" height="153"></div>
+          <div class="ic"><h3>Adana Kebap</h3><p>Közde, acılı ya da acısız; lavaş ve közlenmiş biberle.</p></div>
+        </article>
+        <article class="kart">
+          <div class="foto"><img src="img/lahmacun.jpg" alt="Lahmacun" loading="lazy" width="200" height="230"></div>
+          <div class="ic"><h3>Lahmacun</h3><p>İncecik hamur, bol yeşillik ve limonla.</p></div>
+        </article>
+        <article class="kart">
+          <div class="foto"><img src="img/cigkofte.jpg" alt="Çiğköfte" loading="lazy" width="200" height="230"></div>
+          <div class="ic"><h3>Çiğköfte</h3><p>Urfa usulü, isotlu ve marulla sarılmaya hazır.</p></div>
+        </article>
+        <article class="kart">
+          <div class="foto"><img src="img/kunefe.jpg" alt="Künefe" loading="lazy" width="200" height="230"></div>
+          <div class="ic"><h3>Künefe</h3><p>Kızgın, tel tel uzayan peynirli, şerbetli son tatlı.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="cay">
+    <div class="sar">
+      <img src="img/cay.jpg" alt="Çay ocağı" width="84" height="84">
+      <div>
+        <h3>Çayımız <span>bizden!</span></h3>
+        <p>Yemeğin yanında demli çay ikramımız, her zaman beleş.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="menu" id="menu">
+    <div class="sar">
+      <div class="baslik"><small>FİYATLAR TL CİNSİNDENDİR</small><h2>Menümüz</h2></div>
+      <div class="sekmeler" id="sekmeler" role="tablist"></div>
+      <div class="liste" id="liste"></div>
+      <p class="not">Afiyet olsun!</p>
+    </div>
+  </section>
+
+  <section class="hakkimizda" id="hakkimizda">
+    <div class="sar">
+      <div class="hak-gorsel">
+        <div class="daire"><img src="logo.png" alt="Özurfa logosu" loading="lazy" width="240" height="240"></div>
+        <div class="yil"><div>1988<small>KURULUŞ</small></div></div>
+      </div>
+      <div>
+        <small class="ust-yazi">HİKAYEMİZ</small>
+        <h2>Aynı usul, aynı lezzet</h2>
+        <p>Öz Urfa, 1988'den bu yana Urfa mutfağını sofralara taşıyor. Kebabımız közde, lahmacunumuz taze hamurla, çiğköftemiz geleneksel usulle hazırlanıyor.</p>
+        <p>Tecde'de de ilk günkü anlayışla servis ediyoruz: bol porsiyon, sıcak ikram ve her masaya Urfa misafirperverliği.</p>
+        <div class="sayilar">
+          <div><b>1988</b><span>Yılından beri</span></div>
+          <div><b>20+</b><span>Menü çeşidi</span></div>
+          <div><b>Beleş</b><span>Demli çay</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tecde" id="tecde">
+    <div class="sar">
+      <div class="baslik"><small>ŞUBEMİZ</small><h2>Özurfa Tecde</h2></div>
+      <div class="kutu">
+        <div class="bilgi">
+          <h3>Bizi Ziyaret Edin</h3>
+          <p>Sıcak bir sofra için sizi bekliyoruz.</p>
+          <dl>
+            <div><dt>ADRES</dt><dd>Tecde — adres bilgisi eklenecek</dd></div>
+            <div><dt>TELEFON</dt><dd>Telefon numarası eklenecek</dd></div>
+            <div><dt>ÇALIŞMA SAATLERİ</dt><dd>Çalışma saatleri eklenecek</dd></div>
+          </dl>
+        </div>
+        <div class="foto-yer">
+          <div><b>Özurfa Tecde fotoğrafı</b><span>Şubenin iç mekân ve cephe fotoğrafları bu alana gelecek.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a class="marka" href="#ana"><img src="logo.png" alt="" width="42" height="42"><div><b>ÖZ<span>URFA</span></b><small>TECDE</small></div></a>
+  <p>KEBAP · LAHMACUN · ÇİĞKÖFTE · KÜNEFE</p>
+  <p>© 2026 Özurfa. Tüm hakları saklıdır.</p>
+</footer>
+
+<script>
+(function(){
+  var M={
+    "Kebaplar":[["adana","Adana Kebap","₺420"],["acisiz","Acısız Kıyma","₺420"],["ciger","Ciğer Kebap","₺420"],["beyti","Beyti","₺480"],["tereyagli","Tereyağlı Urfa","₺480"],["patlican","Patlıcan Kebabı","₺480"],["kusbasi-kebap","Kuşbaşı Kebap","₺600"],["karisik-izgara","Karışık Izgara","₺820"],["tavuksis","Tavuk Şiş","₺400"],["tavukkanat","Tavuk Kanat","₺400"]],
+    "Pide & Lahmacun":[["karisik-pide","Karışık Pide","₺580"],["kusbasi-pide","Kuşbaşı Pide","₺520"],["kiymali-pide","Kıymalı Pide","₺420"],["kasarli-pide","Kaşarlı Pide","₺420"],["lahmacun","Lahmacun","₺130"]],
+    "Çiğköfte":[["cigkofte","Çiğköfte","₺350"]],
+    "Tatlı & İçecek":[["kunefe","Künefe","₺250"],["cay","Çay","Beleş!"],["icecek","Kola · Fanta · Meyve Suyu","₺60"],["ayran","Ayran","₺30"]]
+  };
+  var sek=document.getElementById('sekmeler'),liste=document.getElementById('liste');
+  function goster(k){
+    [].forEach.call(sek.children,function(b){b.classList.toggle('aktif',b.textContent===k);b.setAttribute('aria-selected',b.textContent===k)});
+    liste.innerHTML=M[k].map(function(u){
+      var b=u[2]==="Beleş!";
+      return '<div class="urun"><img src="img/'+u[0]+'.jpg" alt="'+u[1]+'" width="68" height="68"><span class="ad">'+u[1]+'</span><span class="nokta"></span><span class="fiyat'+(b?' beles':'')+'">'+u[2]+'</span></div>';
+    }).join('');
+  }
+  Object.keys(M).forEach(function(k,i){
+    var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=k;
+    b.onclick=function(){goster(k)};sek.appendChild(b);
+  });
+  goster("Kebaplar");
+})();
+</script>
+</body>
+</html>
